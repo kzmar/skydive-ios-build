@@ -17,4 +17,7 @@ edit("Examples/CellUseDemo/GlideHome.swift",
 edit("Examples/CellUseDemo/GlideReconnect.swift",
      "let target = devices.first(where:{ $0.id == selected.id && $0.reachability == .reachable })",
      "let target = devices.first(where:{ $0.id == selected.id })")
+edit("Examples/CellUseDemo/ProbeModel.swift",
+     "devices.contains(where: { $0.id == device.id && $0.reachability == .reachable })",
+     "devices.contains(where: { $0.id == device.id })")
 print("patch complete")
