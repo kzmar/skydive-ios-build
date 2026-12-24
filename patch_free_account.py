@@ -11,4 +11,7 @@ edit("project.yml",'TARGETED_DEVICE_FAMILY: "1"','TARGETED_DEVICE_FAMILY: "1,2"'
 edit("Examples/CellUseDemo/PhoneSetup.swift",
      "default: fail(fallback,settings:settings,pair:pair)",
      'default: fail(fallback + "\\n\\n[diag] route: \\(model.routeMessage) | discovery: \\(model.discoveryMessage) | devices: \\(model.devices.count) reachable: \\(model.devices.filter { $0.reachability == .reachable }.count) | failure: \\(String(describing: model.lastFailure))",settings:settings,pair:pair)')
+edit("Examples/CellUseDemo/GlideHome.swift",
+     'default: problem = "Skydive couldn’t reach this iPhone. Check Wi-Fi and tap Start to retry."',
+     'default: problem = "Skydive couldn’t reach this iPhone. [diag] route: \\(model.routeMessage) | discovery: \\(model.discoveryMessage) | devices: \\(model.devices.count) reachable: \\(model.devices.filter { $0.reachability == .reachable }.count) | failure: \\(String(describing: model.lastFailure)) | error: \\(String(describing: error))"')
 print("patch complete")
