@@ -26,8 +26,8 @@ jobs:
 
       - name: Clone upstream Skydive (pinned)
         run: |
-          git clone https://github.com/JuanQuenga/skydive-ios.git upstream
-          git -C upstream checkout 10456012c84261a648005dc594c07bde4c5a5370
+          git clone -b experimental/wireguard https://github.com/dhavlthakkar1991-ux/skydive-ios.git upstream
+          git -C upstream checkout 1f26b54e2a99138ddcc600ef74f231076ba1f708
 
       - name: Patch for free Apple account signing
         run: |
@@ -76,9 +76,8 @@ jobs:
           tag="build-${{ github.run_number }}"
           cat > release-notes.md <<'EOF'
           Unsigned Skydive IPA patched for free Apple account signing:
-          the embedded packet-tunnel extension and Network Extension
-          entitlement are removed, so use the external LocalDevVPN app
-          for the local tunnel. Sign and install with Sideloadly on
+          PR #14 in-process EMProxy relay: export SkyDive.conf from the
+          app, import into WireGuard, enable it, then run phone setup. Sign and install with Sideloadly on
           Windows using your own free Apple ID (7-day signing), keeping
           bundle ID com.moabd58.skydive. Requires an iPhone on iOS 27
           with Developer Mode enabled.
