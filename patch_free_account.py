@@ -56,3 +56,11 @@ edit("Examples/CellUseDemo/GlideLive.swift",
      "f.image.width == Int(originalSize.width) &&\n        f.image.height == Int(originalSize.height) && (0...1.5).contains(-f.metadata.receivedAt.timeIntervalSinceNow)",
      "(0...1.5).contains(-f.metadata.receivedAt.timeIntervalSinceNow)")
 print("orientation patch complete")
+# Rotation changes frame size; size-equality guards cancel input after rotating.
+edit("Runtime/Sources/CellUseRuntime/CellUseRuntime.swift",
+     "latest.image.width == observation.frame.width,\n                          latest.image.height == observation.frame.height,\n                          (0...self.runner.configuration.maximumFrameAge).contains(Date().timeIntervalSince(latest.metadata.receivedAt)) else {",
+     "(0...self.runner.configuration.maximumFrameAge).contains(Date().timeIntervalSince(latest.metadata.receivedAt)) else {")
+edit("Runtime/Sources/CellUseRuntime/CellUseRuntime.swift",
+     "return latest.image.width == command.imageWidth &&\n                                latest.image.height == command.imageHeight &&\n                                (0...self.runner.configuration.maximumFrameAge).contains(Date().timeIntervalSince(latest.metadata.receivedAt))",
+     "return (0...self.runner.configuration.maximumFrameAge).contains(Date().timeIntervalSince(latest.metadata.receivedAt))")
+print("rotation patch complete")
