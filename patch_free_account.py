@@ -40,3 +40,19 @@ edit("Examples/CellUseDemo/GlideLive.swift",
      "f.metadata.orientation == .portrait && f.image.width == Int(originalSize.width) &&",
      "f.image.width == Int(originalSize.width) &&")
 print("patch complete")
+# Remaining portrait guards on the agent input path: model tap commands
+# were cancelled as inputContextChanged because iPad frames are not portrait.
+edit("Runtime/Sources/CellUseRuntime/CellUseRuntime.swift",
+     "latest.metadata.orientation == .portrait,\n                          latest.image.width == observation.frame.width,",
+     "latest.image.width == observation.frame.width,")
+edit("Runtime/Sources/CellUseRuntime/CellUseRuntime.swift",
+     "return latest.metadata.orientation == .portrait && latest.image.width == command.imageWidth &&",
+     "return latest.image.width == command.imageWidth &&")
+edit("Examples/CellUseDemo/ProbeModel.swift",
+     "guard frame.metadata.orientation == .portrait else {",
+     "guard true else {")
+# Landscape frames differ in size from the session's original size.
+edit("Examples/CellUseDemo/GlideLive.swift",
+     "f.image.width == Int(originalSize.width) &&\n        f.image.height == Int(originalSize.height) && (0...1.5).contains(-f.metadata.receivedAt.timeIntervalSinceNow)",
+     "(0...1.5).contains(-f.metadata.receivedAt.timeIntervalSinceNow)")
+print("orientation patch complete")
