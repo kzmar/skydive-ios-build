@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skydive iPad 78. Replace patch_free_account.py in the build wrapper.
+"""Skydive iPad 79. Replace patch_free_account.py in the build wrapper.
 Usage: python3 patch_free_account.py upstream
 Works on the pristine upstream commit pinned by the existing CI. Changes only
 the build checkout. No downloads, account access or signing in this step.
@@ -11,15 +11,15 @@ from pathlib import Path
 
 UPSTREAM = "1f26b54e2a99138ddcc600ef74f231076ba1f708"
 # Original and final LF blob hashes. None denotes a new file.
-FILES = {'Config/Activity.plist': ['1017f05b502c41b553c99d1ba46afa1826f9e98da847e4ddeaaf45919d4e9587', '664a5f8ec31671066f7dc05f1edd0c4008dc696cdc58f8654e7546b6c9d550d7'],
-         'Config/Info.plist': ['1a609bef532930d0faeb11d3f9c9e585b6ce773e72b3df3aaeb199961732e1f5', '00fb9af0947f148d237ec3bc9176301a8c491817e0e8a6ce8ed6cc10c5b3626b'],
+FILES = {'Config/Activity.plist': ['1017f05b502c41b553c99d1ba46afa1826f9e98da847e4ddeaaf45919d4e9587', '4144d6d7371ddc98686b2e04ef7067befbdf2b39f94921ea60b99de3375cab63'],
+         'Config/Info.plist': ['1a609bef532930d0faeb11d3f9c9e585b6ce773e72b3df3aaeb199961732e1f5', '7ae6281cd258c02f89bf102285b394dbcace4188288c50900660068e23a09a02'],
          'Config/Project.xcconfig': ['48e6cc2a29e0596ae735e3cd0fdd18db65a3153409d3ca02bbc918a66acdc787', '02b0edef020db137c2003d4f3fd8a582fb16e894ae3529964af77987e3380e88'],
          'dependencies.json': ['28cc70b9fa85c09057b878ac5d0158146298db19fa2ce9790d680279a22680aa', '36be75148fd9ddc4989095024ef2823a037a9edf8db3935653ebcdb7f123960d'],
          'Examples/CellUseDemo/GlideAccount.swift': ['206085c37b84e3d78f90ec3e5a682acf79590b2944379e6498d135d5e5cad40f', 'da3147fba23cdc093a82ecd84c170e5e6abd1359401cd3849ba03b019f48224f'],
          'Examples/CellUseDemo/GlideCommands.swift': ['5027e269681ebfda8e9c7036737c31d46d9b6970bfe8fc25fe2591b1ff9d5b87', '75bb061b0205894d976f259690b9f106a121f41ea92ac6ac105b05885c7d74a7'],
          'Examples/CellUseDemo/GlideDiagnostics.swift': ['9ee249f74bd90decfabd112303ffae32c947d66554b1d4d6c4b49fe39e46b3a1', 'c3efde2dc0f7964d974bf9849d73a5404b288e96a1f09d04f65b6e35f66c5220'],
-         'Examples/CellUseDemo/GlideHome.swift': ['1c5c6df880fb889c2e7086893c63b743df14076aa95223c7e6a4fba3427f8ac0', '96703036c010318cb8e979897c4c8c16f22c843362fd088748ea801396818026'],
-         'Examples/CellUseDemo/GlideLive.swift': ['be5eebfc6fc9e20ab9c4bf455aec59fa0e4d28725354149615ded8992e650cea', '24730dcb5b6b3625b9bc7db979a9d34973aa085af0fb6478101e2d9602740845'],
+         'Examples/CellUseDemo/GlideHome.swift': ['1c5c6df880fb889c2e7086893c63b743df14076aa95223c7e6a4fba3427f8ac0', 'acbeda2df1091e659dd8603784cb6dd68a6c54f93702e8386148a616466bcb36'],
+         'Examples/CellUseDemo/GlideLive.swift': ['be5eebfc6fc9e20ab9c4bf455aec59fa0e4d28725354149615ded8992e650cea', '4d73462a967f5a28d107d031d9aab47aa2c0158ad1611fb5601c14ccd3b8f6fb'],
          'Examples/CellUseDemo/GlideReconnect.swift': ['e6502d6029a0293b3f7fd15b416438cd27147e3bc71d3040203588b9bd6fa79b', '6e52ce142cf134a5d68936e5b85f06709f77cc006075a0aca1d32fa4da845bc5'],
          'Examples/CellUseDemo/PadScreen.swift': [None, '10ca11f134314d2500da39dd9a30d20d65e6e5d18ba08856be0f87a5e1441b27'],
          'Examples/CellUseDemo/PhoneSetup.swift': ['d81c5def0409c7c6d92d6294259629d8d6b98e062d1480f14995f57d4678819d', '54db73b32da0f91b3dbd9f8af94ea7fe2c67b3494e29d1ce3ef377ad3468d92d'],
@@ -43,7 +43,7 @@ PATCH = r"""diff --git a/Config/Activity.plist b/Config/Activity.plist
    <key>CFBundleDisplayName</key><string>Skydive</string>
    <key>CFBundleShortVersionString</key><string>0.30.0</string>
 -  <key>CFBundleVersion</key><string>76</string>
-+  <key>CFBundleVersion</key><string>78</string>
++  <key>CFBundleVersion</key><string>79</string>
    <key>NSExtension</key><dict>
      <key>NSExtensionPointIdentifier</key><string>com.apple.widgetkit-extension</string>
    </dict>
@@ -55,7 +55,7 @@ diff --git a/Config/Info.plist b/Config/Info.plist
    <key>CFBundlePackageType</key><string>APPL</string>
    <key>CFBundleShortVersionString</key><string>0.30.0</string>
 -  <key>CFBundleVersion</key><string>76</string>
-+  <key>CFBundleVersion</key><string>78</string>
++  <key>CFBundleVersion</key><string>79</string>
    <key>UIBackgroundModes</key><array><string>audio</string><string>processing</string></array>
    <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>$(PRODUCT_BUNDLE_IDENTIFIER).probe.*</string></array>
    <key>NSMicrophoneUsageDescription</key><string>Share your voice with OpenAI during a live session.</string>
@@ -325,19 +325,27 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
      }
  
      private func handleShortcut() {
-@@ -109,7 +110,10 @@
+@@ -108,11 +109,17 @@
+             defer { reconnect = nil }
              do {
                  guard !Task.isCancelled else { return }
++                PadTrace.shared.event(.restore)
                  let meter = Task { await account.usage() }
 -                do { try await model.restorePhone() }
+-                catch { meter.cancel(); throw error }
 +                do {
 +                    try await model.restorePhone()
++                    PadTrace.shared.event(.restored)
 +                    try await PadStartup.settle(model)
 +                }
-                 catch { meter.cancel(); throw error }
++                catch { PadTrace.shared.failure(error); meter.cancel(); throw error }
                  guard !Task.isCancelled, phase == .active, !model.backgrounded, account.signedIn else {
                      meter.cancel()
-@@ -123,15 +127,15 @@
++                    PadTrace.shared.event(.interrupted)
+                     if !model.closing { await model.stop() }
+                     return
+                 }
+@@ -123,15 +130,15 @@
                  case .pairing, .choose: setup = true
                  case .tunnel: problem = "Enable SkyDive in WireGuard and close other local relays using port 51820."
                  case .network: problem = "Check Wi-Fi and Skydive’s Local Network permission, then try again."
@@ -356,7 +364,7 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
                      }
                  }
              }
-@@ -313,7 +317,7 @@
+@@ -313,7 +320,7 @@
              }
              Button("Cancel",role:.cancel) {}
          } message: {
@@ -365,21 +373,33 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
          }
          .alert("Share screen and microphone?",isPresented:$share) {
              Button("Start listening") { shareConsent = true; startSession() }
-@@ -348,10 +352,11 @@
+@@ -339,19 +346,23 @@
+     @AppStorage("skydive.shareConsent.v2") private var consent = false
+     @AppStorage("launch.disabled") private var launchDisabled = false
+     @AppStorage("launch.alarmRoutine") private var alarmRoutine = false
++    @ObservedObject private var trace = PadTrace.shared
+     @State private var checkingPhone = false
+     @State private var screenCheck = ""
+     @State private var confirmSignOut = false
+
+     private func runPhoneCheck() async {
+         defer { checkingPhone = false }
++        PadTrace.shared.event(.captureTest)
          screenCheck = "Checking screen capture…"
          do {
              try await model.restorePhone()
 +            try await PadStartup.settle(model)
              try Task.checkCancellation()
 -            screenCheck = "Screen capture is working."
-+            screenCheck = PadStartup.inspect(model).message
++            screenCheck = PadStartup.inspect(model,trace:true).message
          } catch {
 -            screenCheck = "Couldn’t connect. Check Phone control and try again."
++            PadTrace.shared.failure(error)
 +            screenCheck = "Couldn’t connect. Check Device control and try again."
          }
          if !model.closing && (model.hasSession || model.connecting) { await model.stop() }
      }
-@@ -367,22 +372,24 @@
+@@ -367,22 +378,24 @@
              Form {
                  Section {
                      Button { destination = .phone } label: {
@@ -420,7 +440,24 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
                      }
                      NavigationLink { MicrophoneCheck() } label: {
                          Label("Test microphone",systemImage:"mic")
-@@ -405,16 +412,16 @@
+@@ -402,19 +415,33 @@
+                     }
+                 }
+                 ReplyPreferences()
++                if UIDevice.current.userInterfaceIdiom == .pad {
++                    Section {
++                        Toggle("USB diagnostics",isOn:$trace.enabled)
++                        if trace.enabled {
++                            Text(trace.lines.suffix(6).joined(separator:"\n"))
++                                .font(.caption.monospaced()).textSelection(.enabled)
++                            ShareLink(item:trace.lines.joined(separator:"\n")) {
++                                Label("Share test steps",systemImage:"square.and.arrow.up")
++                            }
++                        }
++                    } footer: {
++                        Text("Shows the last 6 steps. Up to 60 steps can be shared. Timings, orientation, sizes, error codes and click status also go to the system log. Turn off to clear the in-app list. Resets on app restart.")
++                    }
++                }
                  Section {
                      Button { checkingPhone = true } label: {
                          HStack {
@@ -440,7 +477,7 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
                  }
                  if account.signedIn {
                      if consent {
-@@ -455,7 +462,7 @@
+@@ -455,7 +482,7 @@
              }
              .alert("Couldn’t sign out",isPresented:$logoutError) {
                  Button("OK",role:.cancel) {}
@@ -449,7 +486,7 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
          }
          .multilineTextAlignment(.leading)
      }
-@@ -573,6 +580,14 @@
+@@ -573,6 +600,14 @@
                          footer: { Text("Frame processing includes resizing and duplicate checks. Input timing excludes startup and the final voice reply.") }
                      }
                      Section("Session") {
@@ -464,7 +501,7 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
                          LabeledContent("End reason",value:run.end?.rawValue ?? "Incomplete report")
                          if let code = run.serviceCode {
                              LabeledContent("Service error",value:code)
-@@ -589,7 +604,7 @@
+@@ -589,7 +624,7 @@
                          if let ms = run.firstSoundMs { LabeledContent("Start to first sound",value:"\(ms) ms") }
                          if let ms = run.connectionMs { LabeledContent("Live connection",value:"\(ms) ms") }
                          LabeledContent("Audio interruptions",value:String(run.interruptions))
@@ -473,7 +510,7 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
                          LabeledContent("Average frame age",value:"\(run.meanFrameAgeMs) ms")
                          LabeledContent("Control stalls",value:String(run.stalls))
                      }
-@@ -609,7 +624,7 @@
+@@ -609,7 +644,7 @@
                              }
                          if failed { Text("Couldn’t delete the report.") }
                      } footer: {
@@ -482,7 +519,7 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
                      }
                  } else {
                      Text("No report yet. Your next live session will save a report here.")
-@@ -643,11 +658,14 @@
+@@ -643,11 +678,14 @@
              }
              if action.notice == nil {
                  Text("\(action.result.rawValue) · \(action.durationMs) ms")
@@ -501,10 +538,44 @@ diff --git a/Examples/CellUseDemo/GlideHome.swift b/Examples/CellUseDemo/GlideHo
 diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLive.swift
 --- a/Examples/CellUseDemo/GlideLive.swift
 +++ b/Examples/CellUseDemo/GlideLive.swift
-@@ -8,6 +8,52 @@
+@@ -8,6 +8,95 @@
  import DeviceHubMedia
  import Foundation
  @preconcurrency import WebRTC
++import Combine
++import OSLog
++
++// Volatile, opt-in troubleshooting. Never pass server messages or user input here.
++@MainActor final class PadTrace: ObservableObject {
++    static let shared = PadTrace()
++    private let log = Logger(subsystem:"app.skydive.diagnostics",category:"PadTrace")
++    @Published private(set) var lines = [String]()
++    @Published var enabled = false {
++        didSet {
++            lines.removeAll()
++            if enabled { event(.enabled) }
++        }
++    }
++    enum Stage: String {
++        case enabled, captureTest, restore, restored, interrupted, noFrame, stale, noWindow
++        case sizeMismatch, captureReady, controlUnavailable, microphone, webRTC, aiRequest
++        case channel, connected, layoutChanged, failed, stopped, click, nextFrame
++    }
++    private var start = ProcessInfo.processInfo.systemUptime
++    func event(_ stage: Stage, detail: String = "") {
++        guard enabled else { return }
++        let now = ProcessInfo.processInfo.systemUptime
++        if stage == .enabled || stage == .restore || stage == .captureTest { start = now }
++        let line = String(Int((now - start) * 1000)) + "ms " + stage.rawValue + (detail.isEmpty ? "" : " " + detail)
++        if lines.count >= 60 { lines.removeFirst() }
++        lines.append(line)
++        log.info("SkyPad79 \(line, privacy: .public)")
++    }
++    func failure(_ error: Error) {
++        if let e = error as? GlideReconnectError { event(.failed,detail:String(describing:e)) }
++        else { event(.failed,detail:String((error as NSError).code)) }
++    }
++}
 +
 +// Sample only the active app window. A physical orientation can be stale
 +// while an iPad lies flat or the interface has rotation lock enabled.
@@ -525,20 +596,29 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
 +        }
 +    }
 +
-+    static func inspect(_ model: ProbeModel) -> (layout: PadScreen?, message: String) {
-+        guard let f = model.latestFrame else { return (nil,"No capture available. Retry screen capture.") }
++    static func inspect(_ model: ProbeModel, trace: Bool = false) -> (layout: PadScreen?, message: String) {
++        guard let f = model.latestFrame else {
++            if trace { PadTrace.shared.event(.noFrame) }
++            return (nil,"No capture available. Retry screen capture.")
++        }
 +        let tablet = UIDevice.current.userInterfaceIdiom == .pad
 +        let view = tablet ? side : nil
 +        let raw = f.metadata.orientation
 +        let width = f.image.width, height = f.image.height
 +        let detail = "\(width)×\(height) · sensor \(raw) · view \(view.map { String(describing:$0) } ?? "unknown")"
 +        guard (0...1.5).contains(-f.metadata.receivedAt.timeIntervalSinceNow) else {
++            if trace { PadTrace.shared.event(.stale,detail:detail) }
 +            return (nil,"Stale capture · " + detail)
 +        }
-+        guard !tablet || view != nil else { return (nil,"No active iPad window · " + detail) }
++        guard !tablet || view != nil else {
++            if trace { PadTrace.shared.event(.noWindow,detail:detail) }
++            return (nil,"No active iPad window · " + detail)
++        }
 +        guard let layout = PadScreen(width:width,height:height,orientation:raw,tablet:tablet,displayed:view) else {
++            if trace { PadTrace.shared.event(.sizeMismatch,detail:detail) }
 +            return (nil,"Check screen size and orientation · " + detail)
 +        }
++        if trace { PadTrace.shared.event(.captureReady,detail:detail) }
 +        return (layout,"Capture ready · " + layout.label)
 +    }
 +
@@ -554,7 +634,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
  
  private struct IncomingEvent: Sendable {
      let data: Data
-@@ -176,7 +222,9 @@
+@@ -176,7 +265,9 @@
      private var checking = false
      private var generation = UUID()
      private var device: DeviceSession?
@@ -565,7 +645,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
      @ObservationIgnored private let launcher = PairedLauncher()
      private var failedLaunches = Set<QuickLaunch>()
      private var leftApp = false
-@@ -314,7 +362,7 @@
+@@ -314,7 +405,7 @@
                      if !quietInput {
                          audioReady = false
                          quietInput = true
@@ -574,7 +654,15 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      }
                  case .noVideo:
                      stop("Your screen wasn’t sending. Start a new session to retry.", .connectionFailed)
-@@ -442,21 +490,30 @@
+@@ -409,6 +500,7 @@
+         }
+         activity.end(issue:failureIssue)
+         issue = nil
++        PadTrace.shared.event(.stopped,detail:end.rawValue)
+         diagnostics.finish(end)
+         if let usageAccount { diagnostics.measureEnd(usageAccount) }
+         needsUnmute = false
+@@ -442,21 +534,32 @@
      }
  
      func start(_ model: ProbeModel, _ account: GlideAccount, meter: Task<AccountUsage?,Never>, tappedAt: Double) {
@@ -584,10 +672,11 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
 -        }
 +        guard !active, model.canArmControlDemo, let session = model.session else {
 +            meter.cancel()
++            PadTrace.shared.event(.controlUnavailable)
 +            message = "Connect this device and wait for a fresh screen."; return
 +        }
 +        isTablet = UIDevice.current.userInterfaceIdiom == .pad
-+        let check = PadStartup.inspect(model)
++        let check = PadStartup.inspect(model,trace:true)
 +        guard let screen = check.layout else {
 +            meter.cancel()
 +            message = check.message
@@ -595,6 +684,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
 +        }
 +        liveScreen = screen
 +        connectionStep = "Microphone"
++        PadTrace.shared.event(.microphone)
          active = true; message = "Connecting…"; device = session
          frameModel = model
          origin = ProcessInfo.processInfo.systemUptime
@@ -611,13 +701,14 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
          usageAccount = account
          diagnostics.measureStart(meter)
          failure = .connectionFailed
-@@ -479,7 +536,12 @@
+@@ -479,7 +582,13 @@
                  guard await AVAudioApplication.requestRecordPermission() else { throw GlideError("Allow microphone access in Settings.") }
                  try Task.checkCancellation()
                  try await connect(model,account)
 -            } catch { if generation == id { stop(error.localizedDescription, failure) } }
 +            } catch {
 +                if generation == id {
++                    PadTrace.shared.failure(error)
 +                    let prefix = connected ? "" : "[" + connectionStep + "] "
 +                    stop(prefix + error.localizedDescription, failure)
 +                }
@@ -625,31 +716,43 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
          }
      }
  
-@@ -494,6 +556,7 @@
+@@ -494,6 +603,8 @@
  
      private func connect(_ model: ProbeModel, _ account: GlideAccount) async throws {
          try Self.activateAudio()
 +        connectionStep = "WebRTC setup"
++        PadTrace.shared.event(.webRTC)
          let config = RTCConfiguration()
          config.sdpSemantics = .unifiedPlan
          _ = Self.ssl
-@@ -527,8 +590,10 @@
+@@ -527,8 +638,12 @@
          try await pc.setLocalDescription(offer)
          for _ in 0..<150 where pc.iceGatheringState != .complete { try await Task.sleep(for:.milliseconds(20)) }
          try Task.checkCancellation()
 -        let answer = try await account.answer(pc.localDescription?.sdp ?? offer.sdp,width:cursor.width,height:cursor.height,pairedLaunchAvailable:skydive_launch_available())
 +        connectionStep = "AI session"
++        PadTrace.shared.event(.aiRequest)
 +        let answer = try await account.answer(pc.localDescription?.sdp ?? offer.sdp,width:cursor.width,height:cursor.height,pairedLaunchAvailable:skydive_launch_available(),tablet:isTablet)
          try Task.checkCancellation()
 +        connectionStep = "WebRTC channel"
++        PadTrace.shared.event(.channel)
          try await pc.setRemoteDescription(RTCSessionDescription(type:.answer,sdp:answer))
          for _ in 0..<750 where data.readyState != .open { try await Task.sleep(for:.milliseconds(20)) }
          try Task.checkCancellation()
-@@ -561,6 +626,12 @@
+@@ -538,6 +653,7 @@
+         screen.sender.parameters = parameters
+         activity.setBackgrounded(leftApp)
+         activity.start()
++        PadTrace.shared.event(.connected)
+         diagnostics.connected()
+         connected = true
+         resume(model)
+@@ -561,6 +677,13 @@
              for await _ in signals {
                  guard !Task.isCancelled else { return }
                  let frame = model.latestFrame
 +                if let frame, !sameScreen(frame) {
++                    PadTrace.shared.event(.layoutChanged)
 +                    diagnostics.layoutChanged()
 +                    stop("Screen rotated or resized. Hold still and start a new session.", .setupInterrupted)
 +                    return
@@ -658,7 +761,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                  let state = GlideControlState.evaluate(
                      sameDevice: device != nil && model.session?.id == device?.id,
                      channelOpen: data.readyState == .open,
-@@ -571,7 +642,6 @@
+@@ -571,7 +694,6 @@
                      let reason: ControlIssue?
                      if quietInput { reason = .silent }
                      else if checking { reason = .safety }
@@ -666,7 +769,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      else if !model.inputReady { reason = .touch }
                      else if state == .paused { reason = .screen }
                      else { reason = nil }
-@@ -588,7 +658,7 @@
+@@ -588,7 +710,7 @@
                      return
                  case .paused:
                      // A late frame must not erase the cursor between down and up.
@@ -675,7 +778,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                          cancelContact()
                          if frameTime != .distantPast {
                              transition = UUID()
-@@ -613,12 +683,20 @@
+@@ -613,12 +735,20 @@
                      let pending = feedback.pending
                      let scroll = feedback.vertical ? pending : nil
                      let result = await renderer.prepare(f.image,time:stamp,compareWith:compare ? frameTime : nil,
@@ -698,19 +801,20 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      pacing.rendered(duplicate:result.duplicate)
                      if result.moving {
                          processed = stamp
-@@ -637,7 +715,10 @@
+@@ -637,7 +767,11 @@
                          timeStampNs:Int64(ProcessInfo.processInfo.systemUptime*1e9))
                      source.capturer(capturer,didCapture:rtc)
                      if let lift = feedback.pending {
 -                        if feedback.tap { diagnostics.tapFrame(delay:Date().timeIntervalSince(lift)) }
 +                        if feedback.tap {
++                            PadTrace.shared.event(.nextFrame,detail:result.tapEvidence ?? "noReference")
 +                            diagnostics.tapFrame(delay:Date().timeIntervalSince(lift))
 +                            diagnostics.tapEvidence(result.tapEvidence ?? "noReference")
 +                        }
                          else { diagnostics.navigationFrame(delay:Date().timeIntervalSince(lift)) }
                          feedback.published(at:ProcessInfo.processInfo.systemUptime)
                      }
-@@ -728,9 +809,17 @@
+@@ -728,9 +862,17 @@
          }
      }
  
@@ -730,7 +834,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
      }
  
      private func receive(_ bytes: Data, _ model: ProbeModel, arrival: Double) async throws {
-@@ -845,6 +934,10 @@
+@@ -845,6 +987,10 @@
                  issue = transition != current ? .screenChanged : (!model.inputReady ? .inputUnavailable : .frameTimeout)
                  guard transition == current, streaming, leftApp == model.backgrounded,
                        frameTime > max(lastAction,shareAfter) else { throw GlideError("Screen changed.") }
@@ -741,7 +845,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                  issue = actionKind == .unknown ? .unsupported : .invalidAction
                  let verticalDrag = cursor.isVerticalDrag
                  if kind == "computer.wait" || kind == "computer.sleep" {
-@@ -882,8 +975,9 @@
+@@ -882,8 +1028,9 @@
                          }
                          try Task.checkCancellation()
                          guard transition == current, streaming, leftApp, model.backgrounded, model.inputReady,
@@ -753,7 +857,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      }
                      try Task.checkCancellation()
                      guard transition == current else { throw GlideError("Touch interrupted.") }
-@@ -950,7 +1044,7 @@
+@@ -950,7 +1097,7 @@
                      issue = checking ? .safetyCheck : .inputUnavailable
                      guard !checking, let device, frameTime > lastAction else { throw GlideError("Input unavailable.") }
                      if case let .tap(x,y) = action { tapped = true; tapPoint = CGPoint(x:x,y:y) }
@@ -762,7 +866,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      issue = .deliveryFailed
                      if case let .swipe(x,y,endX,endY,_) = action {
                          navigated = true
-@@ -972,7 +1066,7 @@
+@@ -972,13 +1119,14 @@
                          model.session?.id == device.id && Date().timeIntervalSince(self.frameTime) < 1.5 &&
                          model.latestFrame.map(self.valid) == true
                      },send:{ event in
@@ -771,7 +875,14 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      },sleep:{ delay in try await Task.sleep(for:.seconds(delay * pace)) })
                      try Task.checkCancellation()
                      inputs += 1; lastAction = Date()
-@@ -990,6 +1084,7 @@
+                 }
+                 try Task.checkCancellation()
+                 let outcome: GlideReport.Result = unconfirmed ? .deliveryFailed : (inputs > before ? .accepted : .processed)
++                if actionKind == .click { PadTrace.shared.event(.click,detail:outcome.rawValue) }
+                 diagnostics.record(actionKind,outcome,since:began,arrival:arrival,scroll:scrollStep,
+                                    link:linkPath,pickupMs:pickupMs,serviceMs:serviceMs)
+                 if inputs > before && streaming {
+@@ -990,6 +1138,7 @@
                      if note == nil {
                          display(SessionNote(.progress,verticalScroll ? "Scrolling…" : "Checking the screen…"))
                      }
@@ -779,7 +890,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
                      feedback.began(at:lastAction,vertical:verticalScroll,tap:tapped,target:tapPoint)
                      if navigated { cursor = GlideCursor(width:cursor.width,height:cursor.height) }
                      // Wait for a post-input image before acknowledging a tap or lift. If
-@@ -1012,10 +1107,16 @@
+@@ -1012,10 +1161,17 @@
                      case .invalidAction: issue = .invalidAction
                      }
                  }
@@ -788,6 +899,7 @@ diff --git a/Examples/CellUseDemo/GlideLive.swift b/Examples/CellUseDemo/GlideLi
 +                    issue = .invalidAction
 +                    cursor = GlideCursor(width:cursor.width,height:cursor.height)
 +                }
++                if actionKind == .click { PadTrace.shared.event(.click,detail:rejection?.rawValue ?? issue.rawValue) }
                  diagnostics.record(actionKind,issue,since:began,arrival:arrival,scroll:scrollStep,link:linkPath,pickupMs:pickupMs,serviceMs:serviceMs)
 +                if let rejection { diagnostics.declinedPointer(rejection.rawValue) }
                  if launch == nil && streaming && arrival >= acceptingNotesSince && !checking {
@@ -1442,7 +1554,7 @@ def apply(root):
         return bad
 
     if not matches(1):
-        print("iPad 78 already applied and verified.")
+        print("iPad 79 already applied and verified.")
         return
     different = matches(0)
     if different:
@@ -1456,7 +1568,7 @@ def apply(root):
     bad = matches(1)
     if bad:
         raise SystemExit("Output verification failed: " + ", ".join(bad))
-    print("Skydive iPad build 78 verified: %d source files. Run bash Scripts/build-macos.sh." % len(FILES))
+    print("Skydive iPad build 79 verified: %d source files. Run bash Scripts/build-macos.sh." % len(FILES))
 
 if __name__ == "__main__":
     if len(sys.argv) > 2:
