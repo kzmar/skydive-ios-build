@@ -14,10 +14,13 @@ edit("Examples/CellUseDemo/PhoneSetup.swift",
 edit("Examples/CellUseDemo/GlideHome.swift",
      'default: problem = "Skydive couldn’t reach this iPhone. Check Wi-Fi and tap Start to retry."',
      'default: problem = "Skydive couldn’t reach this iPhone. [diag] route: \\(model.routeMessage) | discovery: \\(model.discoveryMessage) | devices: \\(model.devices.count) reachable: \\(model.devices.filter { $0.reachability == .reachable }.count) | failure: \\(String(describing: model.lastFailure)) | error: \\(String(describing: error))"')
+# Do not destroy verified discovery/relay state before connecting:
+# stop() clears Bonjour matches and kills the em_proxy relay, and
+# re-discovery/re-verification does not reliably complete on iPad.
 edit("Examples/CellUseDemo/GlideReconnect.swift",
-     "let target = devices.first(where:{ $0.id == selected.id && $0.reachability == .reachable })",
-     "let target = devices.first(where:{ $0.id == selected.id })")
-edit("Examples/CellUseDemo/ProbeModel.swift",
-     "devices.contains(where: { $0.id == device.id && $0.reachability == .reachable })",
-     "devices.contains(where: { $0.id == device.id })")
+     "if hasSession || connecting || discoveryActive { await stop() }",
+     "if hasSession || connecting { await stop() }")
+edit("Examples/CellUseDemo/PhoneSetup.swift",
+     "if model.hasSession || model.agentRun != nil || model.initialized { await model.stop() }",
+     "if model.hasSession || model.agentRun != nil { await model.stop() }")
 print("patch complete")
