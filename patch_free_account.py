@@ -23,4 +23,20 @@ edit("Examples/CellUseDemo/GlideReconnect.swift",
 edit("Examples/CellUseDemo/PhoneSetup.swift",
      "if model.hasSession || model.agentRun != nil || model.initialized { await model.stop() }",
      "if model.hasSession || model.agentRun != nil { await model.stop() }")
+# iPad frames do not report portrait orientation; accept any orientation.
+edit("Examples/CellUseDemo/ProbeModel.swift",
+     "canArmControlDemo && latestFrame?.metadata.orientation == .portrait && latestFrame != nil",
+     "canArmControlDemo && latestFrame != nil")
+edit("Examples/CellUseDemo/GlideReconnect.swift",
+     "if hasSession, let frame = latestFrame, frame.metadata.orientation != .portrait {",
+     "if false, hasSession, let frame = latestFrame, frame.metadata.orientation != .portrait {")
+edit("Examples/CellUseDemo/GlideLive.swift",
+     "else if let frame, frame.metadata.orientation != .portrait { reason = .orientation }",
+     "else if false { reason = .orientation }")
+edit("Examples/CellUseDemo/GlideLive.swift",
+     "if !model.inputReady || (frame != nil && frame?.metadata.orientation != .portrait) {",
+     "if !model.inputReady {")
+edit("Examples/CellUseDemo/GlideLive.swift",
+     "f.metadata.orientation == .portrait && f.image.width == Int(originalSize.width) &&",
+     "f.image.width == Int(originalSize.width) &&")
 print("patch complete")
